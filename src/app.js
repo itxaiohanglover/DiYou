@@ -361,7 +361,7 @@ function step(dt){
 }
 function loop(t){
   const dt=Math.min(32,t-last)/1000; last=t;
-  if(ac) while(vis.length && vis[0].t<=getAC().currentTime){ const {f}=vis.shift(); if(list.includes(f)) ring(f); }
+  if(getAC()) while(vis.length && vis[0].t<=getAC().currentTime){ const {f}=vis.shift(); if(list.includes(f)) ring(f); }
   step(dt);
   if(mode==='arrange') scene(ctx);
   else if(mode==='wrap') scene(wctx);
@@ -1337,5 +1337,6 @@ function setupRowScroll(){
 }
 function potPictures(){return Promise.all(pots.flatMap(p=>[img(p.id).ready,img(p.back).ready]));}
 
-window.addEventListener('load',init);
+if(document.readyState==='complete') init();
+else window.addEventListener('load',init);
 let rt; window.addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(resize,120);});
