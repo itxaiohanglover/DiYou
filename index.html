@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>DiYou · 亲手做花，也亲手创造生活</title>
+<link rel="stylesheet" href="styles/main.css?v=styleA8">
+</head>
+<body>
+<div id="phone"><div id="app">
+  <canvas id="scene"></canvas>
+  <div id="loading">正在打开花坊…</div>
+
+  <div id="top">
+    <h1 id="brand" title="关于 DiYou">DiYou<small>亲手做花，也亲手创造生活</small></h1>
+    <p id="status">选一朵花，开始你的花束</p>
+    <div class="acts">
+      <button id="clear" class="btn ghost" hidden>重来</button>
+      <button id="wrap" class="btn">包装</button>
+    </div>
+  </div>
+
+  <button id="dice" class="round" title="自动搭配" aria-label="自动搭配">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <span>自动搭配</span>
+  </button>
+  <button id="undo" class="round" disabled title="撤销" aria-label="撤销">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5 4 9.5 8.5 14"/><path d="M4.5 9.5H14a5.5 5.5 0 0 1 0 11h-3"/></svg>
+    <span>撤销</span>
+  </button>
+
+  <button id="legend-btn" aria-label="花谱">♪ 花谱</button>
+  <div id="legend" hidden>
+    <div class="card">
+      <div class="lg-hd"><h3>花谱</h3><button class="x" id="legend-close" aria-label="关闭">×</button></div>
+      <p class="tip">花是琴键，歌是乐谱。</p>
+      <div id="lg-keys"></div>
+      <div class="sec"><h4>花瓶 = 乐器</h4><div class="grid" id="lg-vases"></div></div>
+      <div class="sec"><h4>颜色 = 心意</h4><div class="grid" id="lg-colors"></div></div>
+    </div>
+  </div>
+  <div id="hum" hidden>
+    <div class="card" id="hum-card">
+      <div class="lg-hd"><h3>哼一段旋律</h3><button class="x" id="hum-close" aria-label="关闭">×</button></div>
+      <p class="tip" id="hum-tip"></p>
+      <div class="hum-stage"><canvas id="hum-trace" width="640" height="200"></canvas><i id="hum-bar"></i></div>
+      <div id="hum-now">—</div>
+      <div id="hum-result" hidden>
+        <div id="hum-thumb" hidden><img id="hum-img" alt=""><div class="dots" id="hum-dots"></div><span id="hum-mood"></span></div>
+        <div id="hum-meta"></div>
+        <div id="hum-score" aria-label="简谱"></div>
+        <div id="hum-picker" hidden>
+          <div id="hum-keys"></div>
+          <div class="hum-tools">
+            <div class="hum-seg" id="hum-dur">
+              <button type="button" data-b="0.5" aria-pressed="false">半拍</button>
+              <button type="button" data-b="1" aria-pressed="true">一拍</button>
+              <button type="button" data-b="2" aria-pressed="false">两拍</button>
+            </div>
+            <button type="button" class="del" id="hum-del">删这个音</button>
+          </div>
+        </div>
+        <div class="hum-ctrls">
+          <div class="hum-seg" id="hum-oct">
+            <button type="button" data-oct="-12" aria-pressed="false">低</button>
+            <button type="button" data-oct="0" aria-pressed="true">中</button>
+            <button type="button" data-oct="12" aria-pressed="false">高</button>
+          </div>
+          <div class="hum-bpm-wrap">
+            <span>速度</span>
+            <input id="hum-bpm" type="range" min="60" max="160" step="2" value="100">
+            <span id="hum-bpm-val">100</span>
+          </div>
+        </div>
+        <div class="hum-acts"><button id="hum-play">▶ 试听</button><button id="hum-use" class="primary">插成花束</button></div>
+      </div>
+      <div class="hum-rec-row">
+        <button id="hum-rec">● 开始哼唱</button>
+        <button type="button" id="hum-file-btn">上传文件</button>
+      </div>
+      <input type="file" id="hum-file" accept="audio/*,video/*,image/*" hidden>
+    </div>
+  </div>
+  <div id="guide" hidden>
+    <div class="card">
+      <div class="gd-top">
+        <div class="gd-dots" id="gd-dots"></div>
+        <button type="button" class="gd-skip" id="gd-skip">跳过</button>
+      </div>
+      <h3 id="gd-title"></h3>
+      <div class="gd-body" id="gd-body"></div>
+      <div class="gd-acts">
+        <button type="button" class="gd-prev" id="gd-prev" hidden>上一步</button>
+        <button type="button" class="gd-next" id="gd-next">下一步</button>
+      </div>
+    </div>
+  </div>
+  <div id="songbar">
+    <button id="song-play" aria-label="播放花束旋律"><svg class="play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg></button>
+    <button id="song-name" title="换一首">♪ <span id="song-title"></span><small id="song-mood"></small></button>
+    <button id="song-hum" title="哼一段" aria-label="哼一段旋律"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+  </div>
+
+  <div id="tray">
+    <div id="tones"><b id="fname"></b><span id="colors"></span></div>
+    <div id="shelves">
+      <div id="row"></div>
+      <div id="pots"></div>
+    </div>
+  </div>
+
+  <div id="edit" hidden><span id="ename"></span><button id="remove">移除</button><button id="edit-done" class="done" aria-label="完成">完成</button></div>
+  <p id="say"></p>
+
+  <!-- 包装屏 -->
+  <div id="wrap-screen" class="overlay">
+    <canvas id="wrap-canvas"></canvas>
+    <div id="wrap-top">
+      <div class="hd">
+        <button class="iconbtn" id="back" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2>包装花束</h2>
+        <span class="hd-act"></span>
+      </div>
+    </div>
+    <div id="wrap-stage" aria-hidden="true"></div>
+    <div id="wrap-foot">
+      <div class="papers" id="papers"></div>
+      <button class="bigbtn" id="send">向上轻扫，送出花束</button>
+    </div>
+    <div id="note-backdrop" hidden></div>
+    <form class="note" id="note-form" autocomplete="off" hidden>
+      <div class="note-hd">
+        <h3>写下你的祝福</h3>
+        <button type="button" class="note-close" id="note-close" aria-label="关闭">×</button>
+      </div>
+      <label>送给 <input id="to" placeholder="收花人的名字" maxlength="20"></label>
+      <label>想说的话 <textarea id="note" placeholder="写点什么…" maxlength="120"></textarea></label>
+      <label>来自 <input id="from" placeholder="你的名字" maxlength="20"></label>
+      <div class="note-acts">
+        <button type="button" class="note-skip" id="note-skip">跳过</button>
+        <button type="submit" class="note-done" id="note-done">确认送出</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 接收屏 -->
+  <div id="here-screen" class="overlay">
+    <canvas id="here-canvas"></canvas>
+    <div class="hd">
+      <span></span><h2>你收到一束花</h2><span></span>
+    </div>
+    <div class="receive" id="receive-card"></div>
+  </div>
+</div></div>
+
+<script src="assets/_map.js?v=styleA8"></script>
+<script src="assets/data.js?v=styleA8"></script>
+<script src="assets/songs.js?v=styleA8"></script>
+<script src="assets/sounds/sounds.js?v=styleA8"></script>
+<script type="module" src="src/app.js?v=styleA8"></script>
+</body>
+</html>
