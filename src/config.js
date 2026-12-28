@@ -58,7 +58,7 @@ export const COLOR_MEAN = [
 
 // 品牌寓意三页引导
 export const GUIDE_STEPS = [
-  { title: 'DiYou', sub: 'DIY your flower is DIY your life.', lines: ['亲手做花，也亲手创造生活。'] },
-  { title: '花谱', lines: ['花是琴键，歌是乐谱。', '花开有时，心事成歌。'] },
-  { title: '化境', lines: ['在这里，听见的，和看见的，都能变成花。'] },
+  { title: 'DiYou', sub: 'DIY your flower, DIY your life.', lines: ['亲手束花，亦是亲手打理生活。'] },
+  { title: '花谱', lines: ['花为琴键，心作乐谱。', '花开有期，心事成歌。'] },
+  { title: '化境', lines: ['目之所见，耳之所闻，皆可绽放成花。'] },
 ];
