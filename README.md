@@ -2,6 +2,8 @@
 
 > **DIY your flower, DIY your life.**
 > 亲手束花，亦是亲手打理生活。
+>
+> 在线体验：https://itxaiohanglover.github.io/DiYou/
 
 **DiYou** 是一个零构建、纯前端的数字花艺与音乐创作应用——把视觉的花艺与听觉的旋律融为一体：
 
